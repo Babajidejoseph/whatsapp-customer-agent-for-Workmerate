@@ -1,7 +1,12 @@
 """Application configuration using Pydantic Settings."""
 
+import os
 from functools import lru_cache
+from dotenv import load_dotenv
 from pydantic_settings import BaseSettings
+
+# Force load .env file, overriding system environment variables
+load_dotenv(override=True)
 
 
 class Settings(BaseSettings):
